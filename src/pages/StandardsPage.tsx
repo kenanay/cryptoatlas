@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FileCheck2, ExternalLink, Search, BookOpen } from 'lucide-react';
 import type { Lang, StandardRecord } from '../types/crypto';
 import { STANDARDS_REGISTRY } from '../data/standards';
+import { FlowInfographic } from '../components/FlowInfographic';
 
 const RESEARCH_SOURCES = [
   { name: 'NIST CSRC', url: 'https://csrc.nist.gov/', desc: { tr: 'FIPS ve SP 800 kriptografi standartları', en: 'FIPS & SP 800 cryptographic standards' } },
@@ -43,6 +44,41 @@ export function StandardsPage({ lang }: { lang: Lang }) {
             : 'Versioned registry of NIST FIPS, NIST SP 800, and IETF RFC specifications alongside primary peer-reviewed and preprint research portals.'}
         </p>
       </div>
+
+      <FlowInfographic
+        lang={lang}
+        title={{ tr: 'Standart & Araştırma Doğrulama Hattı (Kanıta Dayalı Yayın)', en: 'Standards & Research Verification Pipeline' }}
+        steps={[
+          {
+            id: 'preprint',
+            label: { tr: 'Ön Baskı / Taslak', en: 'Preprint / Draft' },
+            sublabel: { tr: 'IACR ePrint / IETF Draft', en: 'IACR ePrint / IETF Draft' },
+            detail: { tr: 'Henüz hakem onayı almamış deneysel araştırmalar açıkça "Experimental / Draft" olarak işaretlenir.', en: 'Unreviewed preprints and drafts are explicitly tagged as Experimental / Draft.' },
+            accent: 'amber',
+          },
+          {
+            id: 'peer',
+            label: { tr: 'Hakemli İnceleme', en: 'Peer Review & Cryptanalysis' },
+            sublabel: { tr: 'CRYPTO / NIST Yarışması', en: 'CRYPTO / NIST Process' },
+            detail: { tr: 'Çok yıllık kamuya açık kriptanaliz, test vektörleri ve yan kanal incelemesinden geçer.', en: 'Undergoes multi-year public cryptanalysis, test vector checks, and side-channel scrutiny.' },
+            accent: 'cyan',
+          },
+          {
+            id: 'std',
+            label: { tr: 'Resmî Standart', en: 'Final Standard' },
+            sublabel: { tr: 'FIPS / RFC', en: 'FIPS / RFC' },
+            detail: { tr: 'Belge numarası, yayın tarihi, errata ve yerine geçen standart bilgisiyle sürümlenir.', en: 'Tracked with document ID, publication date, errata, and superseding references.' },
+            accent: 'emerald',
+          },
+          {
+            id: 'audit',
+            label: { tr: 'İnsan Onaylı Yayın', en: 'Human-Approved Publish' },
+            sublabel: { tr: 'Haftalık Tarama', en: 'Weekly Review' },
+            detail: { tr: 'Otomatik kaynak taraması değişiklikleri raporlar; insan doğrulaması olmadan eğitim içeriği güncellenmez.', en: 'Automated scans flag upstream changes; human verification approves educational updates.' },
+            accent: 'violet',
+          },
+        ]}
+      />
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">

@@ -115,6 +115,45 @@ export function AlgorithmsPage({ lang }: { lang: Lang }) {
         ]}
       />
 
+      {/* NIST SP 800-57 Security Strength Equivalence Chart */}
+      <section className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 space-y-4">
+        <div>
+          <span className="font-mono text-xs text-cyan-400">NIST SP 800-57 • KLASİK & KUANTUM GÜVENLİK EŞDEĞERLİK GRAFİĞİ</span>
+          <h2 className="mt-0.5 text-xl font-bold text-white">
+            {lang === 'tr' ? 'Kriptografik Güvenlik Düzeyi Karşılaştırması (Bit Eşdeğerliği)' : 'Cryptographic Security Strength Equivalence (Bits)'}
+          </h2>
+        </div>
+        <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-950 p-4">
+          {[
+            { name: 'AES-128 / X25519 / Ed25519 / SHA-256 (Collision)', classical: 128, quantum: 64, note: 'Grover halves symmetric/hash; Shor breaks X25519/Ed25519' },
+            { name: 'RSA-3072 (Classical)', classical: 128, quantum: 0, note: 'Broken by Shor on CRQC' },
+            { name: 'ML-KEM-768 / ML-DSA-65 (NIST Level 3)', classical: 192, quantum: 192, note: 'Post-Quantum Resistant (FIPS 203/204)' },
+            { name: 'AES-256-GCM / ChaCha20-Poly1305', classical: 256, quantum: 128, note: '128-bit post-quantum symmetric security' },
+          ].map((row) => (
+            <div key={row.name} className="space-y-1 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-bold text-slate-200">{row.name}</span>
+                <span className="font-mono text-[11px] text-slate-400">
+                  {lang === 'tr' ? 'Klasik' : 'Classical'}: <strong className="text-cyan-300">{row.classical}b</strong> |{' '}
+                  {lang === 'tr' ? 'Kuantum' : 'Quantum'}: <strong className={row.quantum >= 128 ? 'text-emerald-300' : 'text-rose-300'}>{row.quantum}b</strong>
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+                  <div className="h-full bg-cyan-400" style={{ width: `${(row.classical / 256) * 100}%` }} />
+                </div>
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className={`h-full ${row.quantum >= 128 ? 'bg-emerald-400' : 'bg-rose-500'}`}
+                    style={{ width: `${Math.max(2, (row.quantum / 256) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Primitives Catalog */}
       <section className="space-y-4">
         <div className="flex flex-wrap gap-2">

@@ -530,6 +530,36 @@ export function SimulationLabPage({ lang }: { lang: Lang }) {
               <div>S = A^b mod p = {alicePub}^{dhBobSec} mod {dhP} = <strong className="text-cyan-300">{bobShared}</strong></div>
             </div>
           </div>
+
+          {/* SVG Sequence Diagram */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+            <svg viewBox="0 0 560 135" className="h-32 w-full" role="img" aria-label="Diffie-Hellman exchange diagram">
+              <rect x="15" y="12" width="110" height="32" rx="8" fill="#064e3b" stroke="#34d399" />
+              <text x="70" y="32" fill="#ecfdf5" fontSize="12" fontWeight="bold" textAnchor="middle">Alice (a={dhAliceSec})</text>
+
+              <rect x="225" y="12" width="110" height="32" rx="8" fill="#4c0519" stroke="#fb7185" />
+              <text x="280" y="32" fill="#ffe4e6" fontSize="12" fontWeight="bold" textAnchor="middle">Eve (Public)</text>
+
+              <rect x="435" y="12" width="110" height="32" rx="8" fill="#164e63" stroke="#22d3ee" />
+              <text x="490" y="32" fill="#ecfeff" fontSize="12" fontWeight="bold" textAnchor="middle">Bob (b={dhBobSec})</text>
+
+              <line x1="70" y1="44" x2="70" y2="128" stroke="#34d399" strokeDasharray="3 3" />
+              <line x1="280" y1="44" x2="280" y2="128" stroke="#fb7185" strokeDasharray="3 3" />
+              <line x1="490" y1="44" x2="490" y2="128" stroke="#22d3ee" strokeDasharray="3 3" />
+
+              <line x1="75" y1="68" x2="482" y2="68" stroke="#34d399" strokeWidth="2" />
+              <polygon points="485,68 477,64 477,72" fill="#34d399" />
+              <text x="280" y="63" fill="#6ee7b7" fontSize="11" textAnchor="middle">A = g^a mod p = {alicePub}</text>
+
+              <line x1="485" y1="96" x2="78" y2="96" stroke="#22d3ee" strokeWidth="2" />
+              <polygon points="75,96 83,92 83,100" fill="#22d3ee" />
+              <text x="280" y="91" fill="#67e8f9" fontSize="11" textAnchor="middle">B = g^b mod p = {bobPub}</text>
+
+              <text x="70" y="122" fill="#34d399" fontSize="11" fontWeight="bold" textAnchor="middle">S = {aliceShared}</text>
+              <text x="280" y="122" fill="#fda4af" fontSize="11" textAnchor="middle">S = ???</text>
+              <text x="490" y="122" fill="#22d3ee" fontSize="11" fontWeight="bold" textAnchor="middle">S = {bobShared}</text>
+            </svg>
+          </div>
         </section>
       )}
 

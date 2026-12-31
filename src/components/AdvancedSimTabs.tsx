@@ -8,6 +8,7 @@ import {
   estimateKdfCosts,
 } from '../engine/advancedSimEngine';
 import { CryptoTerm } from './CryptoTerm';
+import { FlowInfographic } from './FlowInfographic';
 import { useAppContext } from '../context/AppContext';
 
 // SIM-06: AES Round Visualizer + ECB vs GCM Pattern Leakage
@@ -309,6 +310,37 @@ export function KeyRotationLab({ lang }: { lang: Lang }) {
         </div>
         <CryptoTerm id="envelope-encryption" lang={lang} />
       </div>
+
+      <FlowInfographic
+        lang={lang}
+        title={{ tr: 'Anahtar Yaşam Döngüsü (NIST SP 800-57)', en: 'Cryptographic Key Lifecycle (NIST SP 800-57)' }}
+        steps={[
+          {
+            id: 'gen',
+            label: { tr: 'Anahtar Üretimi', en: 'Key Generation' },
+            detail: { tr: 'Donanım TRNG / OS CSPRNG ile HSM/KMS içinde tahmin edilemez anahtar üretilir.', en: 'Unpredictable key generated inside KMS/HSM using hardware TRNG/CSPRNG.' },
+            accent: 'cyan',
+          },
+          {
+            id: 'store',
+            label: { tr: 'Güvenli Saklama', en: 'Secure Storage' },
+            detail: { tr: 'Anahtarlar asla kaynak koduna, tarayıcı depolamasına veya loglara yazılmaz.', en: 'Keys are never committed to source control, client storage, or application logs.' },
+            accent: 'violet',
+          },
+          {
+            id: 'use',
+            label: { tr: 'Yetkili Kullanım', en: 'Authorized Use' },
+            detail: { tr: 'Ayrık görevler (separation of duties) ve denetim kayıtlarıyla yalnızca izinli işlemler yapılır.', en: 'Enforced via least-privilege IAM policies, separation of duties, and audit logs.' },
+            accent: 'emerald',
+          },
+          {
+            id: 'rot',
+            label: { tr: 'Rotasyon / İptal', en: 'Rotation / Revoke' },
+            detail: { tr: 'Sürüm yükseltilir, kayıtlar yeniden sarmalanır (re-wrap) ve eski anahtar güvenle imha edilir.', en: 'Rotate to a new key version, re-wrap envelopes, and revoke/destroy retired keys.' },
+            accent: 'amber',
+          },
+        ]}
+      />
 
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={rotateKey} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400">

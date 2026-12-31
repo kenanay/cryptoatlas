@@ -7,6 +7,7 @@ import {
   Globe,
   AlertTriangle,
   BookOpen,
+  GraduationCap,
   Clock,
   Calculator,
   Code2,
@@ -61,6 +62,7 @@ interface LayoutProps {
 
 const NAV_ITEMS = [
   { key: 'academy', path: '', icon: BookOpen },
+  { key: 'lessons', path: 'lessons', icon: GraduationCap },
   { key: 'timeline', path: 'timeline', icon: Clock },
   { key: 'math', path: 'math', icon: Calculator },
   { key: 'algorithms', path: 'algorithms', icon: Code2 },

@@ -616,4 +616,147 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       en: 'This bound only holds under the assumption that keys are generated uniformly at random!',
     },
   },
+  {
+    id: 'hmac',
+    term: { tr: 'HMAC (Anahtarlı Özet Doğrulama Kodu)', en: 'HMAC (Hash-Based Message Authentication Code)' },
+    category: 'CRY-007',
+    shortDef: {
+      tr: 'Gizli anahtar ve kriptografik hash birleşimiyle mesaj bütünlüğü ve kimlik doğrulaması sağlayan standart.',
+      en: 'Standard combining a secret key and cryptographic hash to provide message integrity and authenticity.',
+    },
+    detailedDef: {
+      tr: 'Düz H(key || msg) yapısı SHA-256’da uzunluk uzatma (length-extension) saldırısına açıktır. HMAC iç ve dış dolgu (ipad/opad) ile iki katmanlı özet alarak bu zafiyeti tamamen giderir.',
+      en: 'Raw H(key || msg) is vulnerable to length-extension attacks on SHA-256. HMAC uses nested inner/outer padding (ipad/opad) to eliminate this flaw.',
+    },
+    formula: 'HMAC(K, m) = H((K′ ⊕ opad) || H((K′ ⊕ ipad) || m))',
+    example: {
+      tr: 'API webhook imzalama, JWT (HS256), TLS Finished doğrulaması ve HKDF yapı taşı.',
+      en: 'API webhook signing, JWT (HS256), TLS Finished verification, and HKDF building block.',
+    },
+    standardRef: 'RFC 2104 / FIPS 198-1',
+    prerequisites: ['sha256'],
+    tip: {
+      tr: 'HMAC etiketlerini karşılaştırırken zamanlama yan kanalını önlemek için daima sabit zamanlı (constant-time) karşılaştırma kullanın.',
+      en: 'Always compare HMAC tags using constant-time comparison to prevent timing side-channels.',
+    },
+  },
+  {
+    id: 'ecb-mode',
+    term: { tr: 'ECB Kipi ve Desen Sızıntısı', en: 'ECB Mode & Pattern Leakage' },
+    category: 'CRY-005',
+    shortDef: {
+      tr: 'Her düz metin bloğunu aynı anahtarla bağımsız şifreleyen, aynı girdiden aynı çıktıyı üreterek desen sızdıran güvensiz blok kipi.',
+      en: 'Insecure block cipher mode encrypting identical plaintext blocks into identical ciphertext blocks, leaking structural patterns.',
+    },
+    detailedDef: {
+      tr: 'Electronic Codebook (ECB) nonce/IV kullanmaz. Görüntü veya tekrarlayan veriler ECB ile şifrelendiğinde orijinal şekil ve blok tekrarları şifreli veride görünür kalır.',
+      en: 'Electronic Codebook (ECB) uses no nonce/IV. Encrypting structured data or images preserves visible patterns in the ciphertext.',
+    },
+    formula: 'C_i = E_K(P_i)   ⇒   P_i = P_j  ⇒  C_i = C_j',
+    example: {
+      tr: 'Ünlü "ECB Pengueni" örneğinde AES-ECB ile şifrelenmiş görselde penguen silüeti açıkça seçilebilir.',
+      en: 'In the famous "ECB Penguin" demo, the penguin silhouette remains clearly visible after AES-ECB encryption.',
+    },
+    standardRef: 'NIST SP 800-38A (Kaçının / Avoid)',
+    prerequisites: ['aead'],
+    tip: {
+      tr: 'Gerçek uygulamalarda asla ECB kullanmayın; her zaman benzersiz nonce ile AES-GCM veya ChaCha20-Poly1305 kullanın.',
+      en: 'Never use ECB in production; always use AES-GCM or ChaCha20-Poly1305 with a unique nonce.',
+    },
+  },
+  {
+    id: 'fhe',
+    term: { tr: 'Homomorfik Şifreleme (FHE)', en: 'Fully Homomorphic Encryption (FHE)' },
+    category: 'CRY-017',
+    shortDef: {
+      tr: 'Şifreli veriyi şifresini açmadan doğrudan üzerinde toplama ve çarpma işlemleri yapabilmeye olanak tanıyan ileri kriptografi.',
+      en: 'Advanced cryptography enabling arithmetic computations directly on encrypted data without decrypting it first.',
+    },
+    detailedDef: {
+      tr: 'Kafes (RLWE) tabanlı BGV, BFV ve CKKS şemaları, bulut sunucularının veriyi hiç görmeden AI çıkarımı veya istatistik hesaplaması yapmasını sağlar; ancak hesaplama maliyeti yüksektir.',
+      en: 'Lattice-based schemes (BGV, BFV, CKKS) allow untrusted servers to run analytics or AI inference on ciphertexts without seeing plaintext, at significant compute overhead.',
+    },
+    formula: 'Dec(Enc(a) ⊕ Enc(b)) = a + b,   Dec(Enc(a) ⊗ Enc(b)) = a · b',
+    example: {
+      tr: 'Hastane verilerinin şifreli hâlde bulut AI modelinden geçirilip sonucun yalnız hastanede çözülmesi.',
+      en: 'Running encrypted hospital records through a cloud AI model so only the hospital can decrypt the diagnosis.',
+    },
+    standardRef: 'HomomorphicEncryption.org / ISO',
+    prerequisites: ['pqc'],
+    tip: {
+      tr: 'FHE gizliliği korur ancak gürültü (noise) büyümesini yönetmek için "bootstrapping" adımı yüksek CPU/GPU gücü gerektirir.',
+      en: 'FHE preserves confidentiality, but noise management via bootstrapping demands heavy compute.',
+    },
+  },
+  {
+    id: 'mpc',
+    term: { tr: 'Çok Taraflı Güvenli Hesaplama (MPC)', en: 'Secure Multi-Party Computation (MPC)' },
+    category: 'CRY-017',
+    shortDef: {
+      tr: 'Birden çok tarafın kendi gizli girdilerini birbirine açıklamadan ortak bir fonksiyonun sonucunu hesaplaması.',
+      en: 'Allows multiple parties to jointly compute a function over their private inputs without revealing those inputs.',
+    },
+    detailedDef: {
+      tr: 'Shamir Gizli Paylaşımı, eşik imzaları (Threshold Signatures) ve federated learning güvenli toplama (secure aggregation) süreçlerinde kullanılır.',
+      en: 'Powers Shamir Secret Sharing, threshold signatures (t-of-n custody), and secure aggregation in federated learning.',
+    },
+    formula: 'f(x₁, x₂, ..., x_n) hesaplanır; hiçbir taraf diğerinin x_i değerini görmez',
+    example: {
+      tr: 'Üç kurumun kendi müşteri listelerini paylaşmadan ortak kesişim (Private Set Intersection) bulması.',
+      en: 'Three organizations computing a Private Set Intersection without exposing their customer lists.',
+    },
+    standardRef: 'Yao (1982) / Shamir (1979)',
+    prerequisites: ['modular-arithmetic'],
+    tip: {
+      tr: 'Eşik kriptografisinde (t-of-n MPC) tek bir sunucu ele geçirilse dahi gizli anahtarın tamamı asla tek yerde oluşmaz.',
+      en: 'In t-of-n threshold MPC, the full private key never exists in a single machine at any time.',
+    },
+  },
+  {
+    id: 'envelope-encryption',
+    term: { tr: 'Zarf Şifreleme (Envelope Encryption)', en: 'Envelope Encryption' },
+    category: 'CRY-009',
+    shortDef: {
+      tr: 'Veriyi yerel bir Veri Anahtarı (DEK) ile şifreleyip, DEK’i KMS/HSM içindeki Anahtar Şifreleme Anahtarı (KEK) ile sarmalama mimarisi.',
+      en: 'Pattern encrypting data with a local Data Encryption Key (DEK) and wrapping the DEK with a KMS/HSM Key Encryption Key (KEK).',
+    },
+    detailedDef: {
+      tr: 'Büyük veritabanlarını HSM’e göndermeden hızlı yerel AEAD şifrelemesi sağlar ve KEK rotasyonunu tüm veriyi yeniden şifrelemeden kolaylaştırır.',
+      en: 'Enables fast local AEAD encryption without sending bulk data to an HSM, and simplifies KEK rotation without re-encrypting all data.',
+    },
+    formula: 'Ciphertext = AEAD(DEK, Data),   WrappedDEK = Wrap(KEK, DEK)',
+    example: {
+      tr: 'Bulut depolama sistemleri ve veritabanı alan düzeyinde şifreleme (AWS KMS / Cloud KMS / Vault).',
+      en: 'Cloud object storage and database field-level encryption (KMS / HSM / Vault).',
+    },
+    standardRef: 'NIST SP 800-57 / SP 800-38F',
+    prerequisites: ['aead'],
+    tip: {
+      tr: 'KEK’i döndürürken yalnız küçük WrappedDEK kayıtlarını yeniden sarmalamanız yeterlidir.',
+      en: 'Rotating a KEK only requires re-wrapping small DEK envelopes rather than terabytes of data.',
+    },
+  },
+  {
+    id: 'csprng',
+    term: { tr: 'TRNG & CSPRNG (Kriptografik Rastgelelik)', en: 'TRNG & CSPRNG (Cryptographic Randomness)' },
+    category: 'CRY-008',
+    shortDef: {
+      tr: 'Fiziksel gürültüden entropi üreten TRNG ile bunu yüksek hızda tahmin edilemez bit akışına çeviren CSPRNG/DRBG.',
+      en: 'Physical entropy sources (TRNG) paired with cryptographically secure pseudorandom generators (CSPRNG/DRBG).',
+    },
+    detailedDef: {
+      tr: 'Standart `Math.random()` veya `random.Random()` tahmin edilebilir olduğundan anahtar/nonce üretiminde ASLA kullanılmaz; OS CSPRNG (`crypto.getRandomValues`, `os.urandom`, `getrandom`) zorunludur.',
+      en: 'Standard PRNGs like `Math.random()` are predictable and MUST NEVER generate keys/nonces; always use OS CSPRNG (`crypto.getRandomValues`, `os.urandom`).',
+    },
+    example: {
+      tr: 'Tarayıcıda `crypto.getRandomValues(new Uint8Array(32))` ile 256-bit anahtar üretimi.',
+      en: 'Generating a 256-bit key in browsers via `crypto.getRandomValues(new Uint8Array(32))`.',
+    },
+    standardRef: 'NIST SP 800-90A/B/C',
+    prerequisites: ['entropy'],
+    tip: {
+      tr: 'Simülasyonlarda tekrarlanabilirlik için kullanılan sabit seed’ler ile gerçek kriptografik rastgelelik her zaman kesin biçimde ayrılmalıdır.',
+      en: 'Strictly separate deterministic simulation seeds from cryptographic key generation randomness.',
+    },
+  },
 ];

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Blocks, CheckCircle2, XCircle, AlertTriangle, Database } from 'lucide-react';
+import { Blocks, CheckCircle2, XCircle, AlertTriangle, Database, Hammer } from 'lucide-react';
 import type { Lang } from '../types/crypto';
 import {
   buildMerkleTree,
@@ -7,6 +7,7 @@ import {
   verifyMerkleProof,
   type MerkleTreeResult,
 } from '../engine/cryptoEngine';
+import { computeBlockHash, mineBlock, type SimBlock } from '../engine/advancedSimEngine';
 import { FlowInfographic } from '../components/FlowInfographic';
 import { CryptoTerm } from '../components/CryptoTerm';
 import { useAppContext } from '../context/AppContext';
@@ -23,6 +24,42 @@ export function BlockchainPage({ lang }: { lang: Lang }) {
   const [selectedLeaf, setSelectedLeaf] = useState(0);
   const [verifyTarget, setVerifyTarget] = useState('TX-1: Alice → Bob (10 synthetic units)');
   const [proofStatus, setProofStatus] = useState<{ valid: boolean; computedRoot: string } | null>(null);
+
+  // SIM-18: 4-Block Hash Chain & Synthetic PoW
+  const [blocks, setBlocks] = useState<SimBlock[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const b0 = await mineBlock(0, '0000000000000000', 'Genesis Block — CryptoAtlas Edu', '00');
+      const b1 = await mineBlock(1, b0.hash, 'Batch #1: Merkle Root A', '00');
+      const b2 = await mineBlock(2, b1.hash, 'Batch #2: Merkle Root B', '00');
+      if (active) setBlocks([b0, b1, b2]);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const updateBlockData = async (idx: number, newData: string) => {
+    const next = [...blocks];
+    next[idx] = { ...next[idx], data: newData };
+    for (let i = idx; i < next.length; i++) {
+      const prevHash = i === 0 ? '0000000000000000' : next[i - 1].hash;
+      const hash = await computeBlockHash(next[i].index, prevHash, next[i].data, next[i].nonce);
+      next[i] = { ...next[i], prevHash, hash };
+    }
+    setBlocks(next);
+  };
+
+  const remineFrom = async (idx: number) => {
+    const next = [...blocks];
+    for (let i = idx; i < next.length; i++) {
+      const prevHash = i === 0 ? '0000000000000000' : next[i - 1].hash;
+      next[i] = await mineBlock(next[i].index, prevHash, next[i].data, '00');
+    }
+    setBlocks(next);
+  };
 
   useEffect(() => {
     let active = true;
@@ -239,6 +276,69 @@ export function BlockchainPage({ lang }: { lang: Lang }) {
               </span>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* SIM-18: Interactive Hash Chain & Synthetic PoW */}
+      <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 space-y-5">
+        <div>
+          <span className="font-mono text-xs text-amber-400">SIM-18 • S3 HASH ZİNCİRİ & SENTETİK PoW KONSENSÜS MODELİ</span>
+          <h2 className="text-xl font-bold text-white">
+            {lang === 'tr'
+              ? 'Blok Zinciri Bütünlüğü: 1 Bloğu Değiştirin, Zincir Kırılmasını İzleyin'
+              : 'Hash Chain Integrity: Edit Any Block & Watch Chain Invalidation'}
+          </h2>
+          <p className="mt-1 text-xs text-slate-400">
+            {lang === 'tr'
+              ? 'Her blok geçerli olmak için "00" ile başlayan bir SHA-256 özetine (sentetik PoW zorluğu) ve bir önceki bloğun geçerli özetine bağlıdır.'
+              : 'Each block requires a SHA-256 hash starting with "00" (synthetic PoW target) and a valid link to the preceding block’s hash.'}
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {blocks.map((blk, idx) => {
+            const prevValid = idx === 0 || (blocks[idx - 1].hash.startsWith('00') && blk.prevHash === blocks[idx - 1].hash);
+            const valid = prevValid && blk.hash.startsWith('00');
+            return (
+              <div
+                key={blk.index}
+                className={`rounded-2xl border p-4 font-mono text-xs space-y-2.5 ${
+                  valid ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-rose-500/50 bg-rose-950/20'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Block #{blk.index}</span>
+                  <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${valid ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}>
+                    {valid ? 'VALID (00…)' : 'BROKEN'}
+                  </span>
+                </div>
+                <label className="block">
+                  <span className="text-[10px] text-slate-400">Data:</span>
+                  <input
+                    type="text"
+                    value={blk.data}
+                    onChange={(e) => updateBlockData(idx, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-2 py-1.5 text-[11px] text-white"
+                  />
+                </label>
+                <div className="text-[10px] text-slate-400">Prev: {shortHash(blk.prevHash)}</div>
+                <div className="text-[10px] text-cyan-300">Nonce: {blk.nonce}</div>
+                <div className={`truncate text-[10px] font-bold ${valid ? 'text-emerald-300' : 'text-rose-300'}`}>
+                  Hash: {shortHash(blk.hash)}
+                </div>
+                {!valid && (
+                  <button
+                    type="button"
+                    onClick={() => remineFrom(idx)}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-3 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-amber-300"
+                  >
+                    <Hammer className="h-3.5 w-3.5" />
+                    <span>{lang === 'tr' ? 'Zinciri Yeniden Kaz (Re-mine)' : 'Re-mine Chain from Here'}</span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 

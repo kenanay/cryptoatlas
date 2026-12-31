@@ -16,6 +16,7 @@ export const UI_TEXT = {
   },
   nav: {
     academy: { tr: 'Akademi', en: 'Academy' },
+    lessons: { tr: 'Dersler (20)', en: 'Lessons (20)' },
     timeline: { tr: 'Zaman Çizelgesi', en: 'Timeline' },
     math: { tr: 'Matematik', en: 'Math' },
     algorithms: { tr: 'Algoritmalar', en: 'Algorithms' },

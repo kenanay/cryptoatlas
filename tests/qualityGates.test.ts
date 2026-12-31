@@ -3,7 +3,14 @@ import { TAXONOMY_CATEGORIES } from '../src/data/taxonomy';
 import { TIMELINE_EVENTS } from '../src/data/timeline';
 import { GLOSSARY_TERMS } from '../src/data/glossary';
 import { STANDARDS_REGISTRY } from '../src/data/standards';
+import { BILINGUAL_LESSONS } from '../src/data/lessons';
 import { UI_TEXT } from '../src/i18n/translations';
+import {
+  aesSingleRoundDemo,
+  chacha20QuarterRound,
+  mineBlock,
+  estimateKdfCosts,
+} from '../src/engine/advancedSimEngine';
 import {
   mod,
   modInverse,
@@ -37,6 +44,16 @@ describe('GATE-01: Taxonomy & Data Integrity', () => {
 
   it('has at least 15 verified standards records', () => {
     expect(STANDARDS_REGISTRY.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('meets MVP targets: >= 30 glossary terms and >= 20 bilingual lessons', () => {
+    expect(GLOSSARY_TERMS.length).toBeGreaterThanOrEqual(30);
+    expect(BILINGUAL_LESSONS.length).toBeGreaterThanOrEqual(20);
+    for (const l of BILINGUAL_LESSONS) {
+      expect(l.title.tr.trim().length).toBeGreaterThan(0);
+      expect(l.title.en.trim().length).toBeGreaterThan(0);
+      expect(l.progressiveHints.length).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -141,5 +158,25 @@ describe('GATE-04 & GATE-05: Deterministic Simulations & Mathematical Accuracy',
     const hd = hammingDistanceHex('ff', '0f');
     expect(hd.diffBits).toBe(4);
     expect(hd.totalBits).toBe(8);
+  });
+
+  it('matches RFC 8439 §2.1.1 ChaCha20 quarter-round official test vector', () => {
+    const qr = chacha20QuarterRound(0x11111111, 0x01020304, 0x9b8d6f43, 0x01234567);
+    expect(qr.a).toBe(0xea2a92f4);
+    expect(qr.b).toBe(0xcb1cf8ce);
+    expect(qr.c).toBe(0x4581472e);
+    expect(qr.d).toBe(0x5881c4bb);
+  });
+
+  it('runs deterministic AES round, PoW mining, and KDF cost estimation', async () => {
+    const aes = aesSingleRoundDemo('CryptoAtlasLab!!', 'KenanAY-Key-2026');
+    expect(aes.addRoundKey.length).toBe(16);
+
+    const block = await mineBlock(0, '0000', 'test-block', '00');
+    expect(block.hash.startsWith('00')).toBe(true);
+
+    const costs = estimateKdfCosts(40, 'en');
+    expect(costs.length).toBe(4);
+    expect(costs[3].secondsToExhaust).toBeGreaterThan(costs[0].secondsToExhaust);
   });
 });

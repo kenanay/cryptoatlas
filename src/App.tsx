@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { AppProvider, useLangFromPath } from './context/AppContext';
 import { Layout } from './components/Layout';
 import { AcademyPage } from './pages/AcademyPage';
+import { LessonsPage } from './pages/LessonsPage';
 import { TimelinePage } from './pages/TimelinePage';
 import { MathLabPage } from './pages/MathLabPage';
 import { AlgorithmsPage } from './pages/AlgorithmsPage';
@@ -25,6 +26,7 @@ function AppRoutes() {
 
         {/* Turkish Routes */}
         <Route path="/tr" element={<AcademyPage lang="tr" />} />
+        <Route path="/tr/lessons" element={<LessonsPage lang="tr" />} />
         <Route path="/tr/timeline" element={<TimelinePage lang="tr" />} />
         <Route path="/tr/math" element={<MathLabPage lang="tr" />} />
         <Route path="/tr/algorithms" element={<AlgorithmsPage lang="tr" />} />
@@ -38,6 +40,7 @@ function AppRoutes() {
 
         {/* English Routes */}
         <Route path="/en" element={<AcademyPage lang="en" />} />
+        <Route path="/en/lessons" element={<LessonsPage lang="en" />} />
         <Route path="/en/timeline" element={<TimelinePage lang="en" />} />
         <Route path="/en/math" element={<MathLabPage lang="en" />} />
         <Route path="/en/algorithms" element={<AlgorithmsPage lang="en" />} />

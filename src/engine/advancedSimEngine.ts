@@ -4,6 +4,69 @@
 // NOTE: Hand-written AES/ChaCha steps here are STRICTLY for educational visualization (S2).
 
 import { sha256Hex } from './cryptoEngine';
+import { mod, modInverse, isPrime } from './mathEngine';
+
+// --- SIM-03: Prime Factorization, Finite Field F_p, and Chinese Remainder Theorem (CRT) ---
+export function primeFactorize(nInput: number): number[] {
+  let n = Math.abs(Math.floor(nInput));
+  if (n < 2) return [];
+  const factors: number[] = [];
+  while (n % 2 === 0) {
+    factors.push(2);
+    n /= 2;
+  }
+  for (let d = 3; d * d <= n; d += 2) {
+    while (n % d === 0) {
+      factors.push(d);
+      n /= d;
+    }
+  }
+  if (n > 1) factors.push(n);
+  return factors;
+}
+
+export interface CrtResult {
+  ok: boolean;
+  x?: number;
+  modulus?: number;
+  error?: string;
+}
+
+export function solveCrt(remainders: number[], moduli: number[]): CrtResult {
+  if (remainders.length !== moduli.length || moduli.length < 2) {
+    return { ok: false, error: 'At least 2 congruences required' };
+  }
+  const M = moduli.reduce((acc, m) => acc * m, 1);
+  let sum = 0;
+  for (let i = 0; i < moduli.length; i++) {
+    const mi = moduli[i];
+    if (mi <= 1) return { ok: false, error: 'All moduli must be > 1' };
+    const Mi = M / mi;
+    const yi = modInverse(Mi, mi);
+    if (yi === null) {
+      return { ok: false, error: `Moduli are not pairwise coprime (conflict with ${mi})` };
+    }
+    sum += mod(remainders[i], mi) * Mi * yi;
+  }
+  return { ok: true, x: mod(sum, M), modulus: M };
+}
+
+export function finiteFieldTable(p: number): { valid: boolean; add: number[][]; mul: number[][] } {
+  if (!isPrime(p) || p > 13) return { valid: false, add: [], mul: [] };
+  const add: number[][] = [];
+  const mul: number[][] = [];
+  for (let i = 0; i < p; i++) {
+    const addRow: number[] = [];
+    const mulRow: number[] = [];
+    for (let j = 0; j < p; j++) {
+      addRow.push((i + j) % p);
+      mulRow.push((i * j) % p);
+    }
+    add.push(addRow);
+    mul.push(mulRow);
+  }
+  return { valid: true, add, mul };
+}
 
 // --- SIM-06: Educational AES 4x4 State Transformations (FIPS 197 S-Box) ---
 const AES_SBOX: number[] = [

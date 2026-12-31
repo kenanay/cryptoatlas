@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Shield,
   Menu,
   X,
   Globe,
+  Search,
   AlertTriangle,
   BookOpen,
   GraduationCap,
@@ -22,6 +23,7 @@ import {
 import type { Lang } from '../types/crypto';
 import { UI_TEXT, t } from '../i18n/translations';
 import { GlossaryDrawer } from './GlossaryDrawer';
+import { CommandSearchModal } from './CommandSearchModal';
 
 export function Footer({ lang }: { lang: Lang }) {
   return (
@@ -77,8 +79,20 @@ const NAV_ITEMS = [
 
 export function Layout({ lang, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const toggleLanguage = () => {
     const nextLang: Lang = lang === 'tr' ? 'en' : 'tr';
@@ -116,6 +130,19 @@ export function Layout({ lang, children }: LayoutProps) {
           </Link>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              aria-label={lang === 'tr' ? 'Hızlı arama aç' : 'Open quick search'}
+            >
+              <Search className="h-3.5 w-3.5 text-cyan-400" />
+              <span className="hidden sm:inline">{lang === 'tr' ? 'Ara' : 'Search'}</span>
+              <kbd className="hidden rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 md:inline">
+                ⌘K
+              </kbd>
+            </button>
+
             <button
               type="button"
               onClick={toggleLanguage}
@@ -211,6 +238,7 @@ export function Layout({ lang, children }: LayoutProps) {
 
       <Footer lang={lang} />
       <GlossaryDrawer lang={lang} />
+      <CommandSearchModal lang={lang} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }

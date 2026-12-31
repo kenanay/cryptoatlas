@@ -10,6 +10,9 @@ import {
   chacha20QuarterRound,
   mineBlock,
   estimateKdfCosts,
+  primeFactorize,
+  solveCrt,
+  finiteFieldTable,
 } from '../src/engine/advancedSimEngine';
 import {
   mod,
@@ -178,5 +181,14 @@ describe('GATE-04 & GATE-05: Deterministic Simulations & Mathematical Accuracy',
     const costs = estimateKdfCosts(40, 'en');
     expect(costs.length).toBe(4);
     expect(costs[3].secondsToExhaust).toBeGreaterThan(costs[0].secondsToExhaust);
+  });
+
+  it('solves Prime Factorization, CRT, and Finite Field F_7 accurately', () => {
+    expect(primeFactorize(221)).toEqual([13, 17]);
+    const crt = solveCrt([2, 3, 2], [3, 5, 7]);
+    expect(crt).toEqual({ ok: true, x: 23, modulus: 105 });
+    const ff = finiteFieldTable(7);
+    expect(ff.valid).toBe(true);
+    expect(ff.mul[3][5]).toBe(1); // 3 * 5 = 15 ≡ 1 (mod 7)
   });
 });

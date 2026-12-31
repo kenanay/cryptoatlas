@@ -6,6 +6,7 @@ import {
   modPow,
   extendedGcd,
   modInverse,
+  isPrime,
   isCurveValid,
   ecCurvePoints,
   ecMultiply,
@@ -13,6 +14,7 @@ import {
   birthdayMonteCarlo,
   birthdayExactProbability,
 } from '../engine/mathEngine';
+import { primeFactorize, solveCrt, finiteFieldTable } from '../engine/advancedSimEngine';
 import { CryptoTerm } from '../components/CryptoTerm';
 import { useAppContext } from '../context/AppContext';
 
@@ -64,6 +66,20 @@ export function MathLabPage({ lang }: { lang: Lang }) {
   // SIM-11: Shannon & Min-Entropy
   const [entropyInput, setEntropyInput] = useState('CryptoAtlas-2026-KenanAY');
   const entropyStats = useMemo(() => computeEntropy(entropyInput), [entropyInput]);
+
+  // SIM-03: Prime Check, CRT & Finite Field F_p
+  const [primeCandidate, setPrimeCandidate] = useState(221);
+  const [crtR1, setCrtR1] = useState(2);
+  const [crtM1, setCrtM1] = useState(3);
+  const [crtR2, setCrtR2] = useState(3);
+  const [crtM2, setCrtM2] = useState(5);
+  const [crtR3, setCrtR3] = useState(2);
+  const [crtM3, setCrtM3] = useState(7);
+  const [ffPrime, setFfPrime] = useState(7);
+
+  const primeFactors = useMemo(() => primeFactorize(primeCandidate), [primeCandidate]);
+  const crtSol = useMemo(() => solveCrt([crtR1, crtR2, crtR3], [crtM1, crtM2, crtM3]), [crtR1, crtM1, crtR2, crtM2, crtR3, crtM3]);
+  const ffTable = useMemo(() => finiteFieldTable(ffPrime), [ffPrime]);
 
   return (
     <div className="space-y-8">
@@ -563,6 +579,122 @@ export function MathLabPage({ lang }: { lang: Lang }) {
           </p>
         </section>
       </div>
+
+      {/* SIM-03: Primes, CRT & Finite Field F_p */}
+      <section className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 space-y-5">
+        <div>
+          <span className="font-mono text-xs text-emerald-400">SIM-03 • ASAL ÇARPANLAR, ÇİN KALAN TEOREMİ (CRT) & SONLU CİSİM 𝔽_p</span>
+          <h2 className="text-xl font-bold text-white">
+            {lang === 'tr' ? 'Asal Sayılar, Çin Kalan Teoremi ve Sonlu Cisim Çarpım Tablosu' : 'Primes, Chinese Remainder Theorem (CRT) & Finite Field 𝔽_p'}
+          </h2>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="space-y-4">
+            {/* Prime Factorization */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-2">
+              <div className="text-xs font-bold text-cyan-300">
+                {lang === 'tr' ? 'Asallık & Çarpanlara Ayırma (RSA Temeli)' : 'Primality & Factorization (RSA Basis)'}
+              </div>
+              <div className="flex items-center gap-3">
+                <input
+                  type="number"
+                  min={2}
+                  max={1000000}
+                  value={primeCandidate}
+                  onChange={(e) => setPrimeCandidate(Math.max(2, Number(e.target.value) || 2))}
+                  className="w-36 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-sm text-white"
+                />
+                <span className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${isPrime(primeCandidate) ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
+                  {isPrime(primeCandidate) ? (lang === 'tr' ? 'ASAL' : 'PRIME') : (lang === 'tr' ? 'BİLEŞİK' : 'COMPOSITE')}
+                </span>
+              </div>
+              <div className="font-mono text-xs text-slate-300">
+                {primeCandidate} = {primeFactors.join(' × ')}
+              </div>
+            </div>
+
+            {/* Chinese Remainder Theorem */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
+              <div className="text-xs font-bold text-violet-300">
+                {lang === 'tr' ? 'Çin Kalan Teoremi (CRT — RSA-CRT Hızlandırma Temeli)' : 'Chinese Remainder Theorem (CRT — RSA-CRT Acceleration)'}
+              </div>
+              <div className="space-y-2 font-mono text-xs">
+                {[
+                  [crtR1, setCrtR1, crtM1, setCrtM1],
+                  [crtR2, setCrtR2, crtM2, setCrtM2],
+                  [crtR3, setCrtR3, crtM3, setCrtM3],
+                ].map(([r, setR, m, setM], i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <span className="text-slate-400">x ≡</span>
+                    <input type="number" value={r as number} onChange={(e) => (setR as (v: number) => void)(Number(e.target.value) || 0)} className="w-16 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-white" />
+                    <span className="text-slate-400">(mod</span>
+                    <input type="number" min={2} value={m as number} onChange={(e) => (setM as (v: number) => void)(Math.max(2, Number(e.target.value) || 2))} className="w-16 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-white" />
+                    <span className="text-slate-400">)</span>
+                  </div>
+                ))}
+              </div>
+              {crtSol.ok ? (
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-2.5 font-mono text-xs text-emerald-200">
+                  ✓ x ≡ <strong>{crtSol.x}</strong> (mod {crtSol.modulus})
+                </div>
+              ) : (
+                <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-2.5 text-xs text-rose-200">
+                  {crtSol.error}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Finite Field F_p Multiplication Table */}
+          <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-emerald-300">
+                {lang === 'tr' ? `Sonlu Cisim 𝔽_${ffPrime} Çarpım Tablosu` : `Finite Field 𝔽_${ffPrime} Multiplication Table`}
+              </span>
+              <select
+                value={ffPrime}
+                onChange={(e) => setFfPrime(Number(e.target.value))}
+                className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+              >
+                {[3, 5, 7, 11].map((p) => (
+                  <option key={p} value={p}>𝔽_{p}</option>
+                ))}
+              </select>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-center font-mono text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-cyan-400">
+                    <th className="p-1.5">×</th>
+                    {ffTable.mul.map((_, idx) => <th key={idx} className="p-1.5">{idx}</th>)}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/50">
+                  {ffTable.mul.map((row, r) => (
+                    <tr key={r}>
+                      <td className="p-1.5 font-bold text-cyan-400">{r}</td>
+                      {row.map((val, c) => (
+                        <td
+                          key={c}
+                          className={`p-1.5 ${val === 1 ? 'rounded bg-emerald-500/20 font-bold text-emerald-300' : 'text-slate-300'}`}
+                        >
+                          {val}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-slate-500">
+              {lang === 'tr'
+                ? 'Yeşil "1" hücreleri her sıfır-dışı elemanın benzersiz çarpımsal tersine sahip olduğunu gösterir.'
+                : 'Highlighted "1" cells show every non-zero element has a unique multiplicative inverse in 𝔽_p.'}
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

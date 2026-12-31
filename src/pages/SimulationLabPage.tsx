@@ -36,9 +36,10 @@ import {
   ChaChaQuarterLab,
   KeyRotationLab,
   PasswordKdfLab,
+  PkiChainLab,
 } from '../components/AdvancedSimTabs';
 
-type SimTab = 'avalanche' | 'aead' | 'aes' | 'chacha' | 'ecdsa' | 'dh' | 'tls' | 'rotation' | 'kdf' | 'classical';
+type SimTab = 'avalanche' | 'aead' | 'aes' | 'chacha' | 'ecdsa' | 'dh' | 'pki' | 'tls' | 'rotation' | 'kdf' | 'classical';
 
 export function SimulationLabPage({ lang }: { lang: Lang }) {
   const { logs, addLog, clearLogs, exportLogsJson, exportLogsCsv } = useAppContext();
@@ -217,7 +218,8 @@ export function SimulationLabPage({ lang }: { lang: Lang }) {
           { id: 'chacha', icon: FlaskConical, label: { tr: 'SIM-07 ChaCha20 ARX', en: 'SIM-07 ChaCha20 ARX' } },
           { id: 'ecdsa', icon: FileSignature, label: { tr: 'SIM-13 ECDSA İmza', en: 'SIM-13 ECDSA Signature' } },
           { id: 'dh', icon: KeyRound, label: { tr: 'SIM-12 Diffie-Hellman', en: 'SIM-12 Diffie-Hellman' } },
-          { id: 'tls', icon: GlobeLock, label: { tr: 'SIM-15 TLS 1.3 & PKI', en: 'SIM-15 TLS 1.3 & PKI' } },
+          { id: 'pki', icon: GlobeLock, label: { tr: 'SIM-14 PKI Zinciri', en: 'SIM-14 PKI Chain' } },
+          { id: 'tls', icon: GlobeLock, label: { tr: 'SIM-15 TLS 1.3', en: 'SIM-15 TLS 1.3' } },
           { id: 'rotation', icon: KeyRound, label: { tr: 'SIM-16 Anahtar Rotasyonu', en: 'SIM-16 Key Rotation' } },
           { id: 'kdf', icon: AlertTriangle, label: { tr: 'SIM-22 Parola KDF Maliyeti', en: 'SIM-22 Password KDF Cost' } },
           { id: 'classical', icon: AlertTriangle, label: { tr: 'SIM-05 Klasik & El-Kindi', en: 'SIM-05 Classical & Al-Kindi' } },
@@ -589,9 +591,10 @@ export function SimulationLabPage({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      {/* SIM-06, SIM-07, SIM-16, SIM-22 */}
+      {/* SIM-06, SIM-07, SIM-14, SIM-16, SIM-22 */}
       {tab === 'aes' && <AesRoundLab lang={lang} />}
       {tab === 'chacha' && <ChaChaQuarterLab lang={lang} />}
+      {tab === 'pki' && <PkiChainLab lang={lang} />}
       {tab === 'rotation' && <KeyRotationLab lang={lang} />}
       {tab === 'kdf' && <PasswordKdfLab lang={lang} />}
 

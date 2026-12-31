@@ -437,3 +437,89 @@ export function PasswordKdfLab({ lang }: { lang: Lang }) {
     </section>
   );
 }
+
+// SIM-14: Interactive PKI & X.509 Certificate Chain of Trust Inspector
+export function PkiChainLab({ lang }: { lang: Lang }) {
+  const [rootTrusted, setRootTrusted] = useState(true);
+  const [intermediateRevoked, setIntermediateRevoked] = useState(false);
+  const [leafExpired, setLeafExpired] = useState(false);
+  const [sanMatches, setSanMatches] = useState(true);
+
+  const chainValid = rootTrusted && !intermediateRevoked && !leafExpired && sanMatches;
+
+  return (
+    <section className="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span className="font-mono text-xs text-cyan-400">SIM-14 • RFC 5280 X.509 PKI GÜVEN ZİNCİRİ İNCELEYİCİ</span>
+          <h2 className="text-xl font-bold text-white">
+            {lang === 'tr' ? 'Sertifika Güven Zinciri Doğrulama Simülatörü' : 'X.509 Certificate Chain of Trust Simulator'}
+          </h2>
+        </div>
+        <CryptoTerm id="pki" lang={lang} />
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-3">
+        {/* Root CA */}
+        <div className={`rounded-2xl border p-4 text-xs space-y-2 ${rootTrusted ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-rose-500/50 bg-rose-950/25'}`}>
+          <div className="font-mono font-bold text-white">1. Root CA (Trust Store)</div>
+          <div className="text-slate-400">CN=CryptoAtlas Edu Root CA</div>
+          <label className="flex items-center gap-2 pt-1 text-slate-200">
+            <input type="checkbox" checked={rootTrusted} onChange={(e) => setRootTrusted(e.target.checked)} className="accent-emerald-400" />
+            <span>{lang === 'tr' ? 'Tarayıcı Güven Deposunda Kayıtlı' : 'Present in OS/Browser Trust Store'}</span>
+          </label>
+        </div>
+
+        {/* Intermediate CA */}
+        <div className={`rounded-2xl border p-4 text-xs space-y-2 ${!intermediateRevoked ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-rose-500/50 bg-rose-950/25'}`}>
+          <div className="font-mono font-bold text-white">2. Intermediate CA</div>
+          <div className="text-slate-400">CN=Edu TLS Issuing CA G2</div>
+          <label className="flex items-center gap-2 pt-1 text-slate-200">
+            <input type="checkbox" checked={intermediateRevoked} onChange={(e) => setIntermediateRevoked(e.target.checked)} className="accent-rose-400" />
+            <span>{lang === 'tr' ? 'OCSP / CRL ile İptal Edildi (Revoked)' : 'Revoked via OCSP / CRL'}</span>
+          </label>
+        </div>
+
+        {/* Leaf Server Cert */}
+        <div className={`rounded-2xl border p-4 text-xs space-y-2 ${!leafExpired && sanMatches ? 'border-emerald-500/40 bg-emerald-950/15' : 'border-rose-500/50 bg-rose-950/25'}`}>
+          <div className="font-mono font-bold text-white">3. Leaf Server Cert</div>
+          <div className="text-slate-400">SAN=portal.okul.edu.tr</div>
+          <label className="flex items-center gap-2 pt-1 text-slate-200">
+            <input type="checkbox" checked={sanMatches} onChange={(e) => setSanMatches(e.target.checked)} className="accent-emerald-400" />
+            <span>{lang === 'tr' ? 'SAN Alan Adı Eşleşiyor' : 'SAN Hostname Matches'}</span>
+          </label>
+          <label className="flex items-center gap-2 text-slate-200">
+            <input type="checkbox" checked={leafExpired} onChange={(e) => setLeafExpired(e.target.checked)} className="accent-rose-400" />
+            <span>{lang === 'tr' ? 'Sertifika Süresi Dolmuş' : 'Certificate Expired'}</span>
+          </label>
+        </div>
+      </div>
+
+      <div
+        className={`flex items-start gap-3 rounded-2xl border p-4 text-xs ${
+          chainValid
+            ? 'border-emerald-500/40 bg-emerald-950/25 text-emerald-100'
+            : 'border-rose-500/50 bg-rose-950/25 text-rose-100'
+        }`}
+      >
+        {chainValid ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" /> : <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />}
+        <div>
+          <div className="font-bold">
+            {chainValid
+              ? lang === 'tr' ? '✓ X.509 Güven Zinciri GEÇERLİ' : '✓ X.509 Chain of Trust VALID'
+              : lang === 'tr' ? '✗ SERTİFİKA REDDEDİLDİ — Bağlantı Durduruldu!' : '✗ CERTIFICATE REJECTED — Connection Aborted!'}
+          </div>
+          <p className="mt-1 opacity-90">
+            {chainValid
+              ? lang === 'tr'
+                ? 'Kök CA güvenilir, Ara CA iptal edilmemiş, süre geçerli ve SAN alan adı eşleşiyor.'
+                : 'Root CA is trusted, Intermediate is unrevoked, dates are valid, and SAN matches the target host.'
+              : lang === 'tr'
+              ? 'Zincirdeki tek bir halkanın bile geçersiz olması (bilinmeyen Kök CA, iptal, süre dolumu veya SAN uyuşmazlığı) tüm bağlantıyı geçersiz kılar.'
+              : 'Failure at any single link (untrusted root, revocation, expiry, or SAN mismatch) invalidates the entire certificate chain.'}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

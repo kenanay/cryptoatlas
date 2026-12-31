@@ -1,0 +1,388 @@
+import type { TaxonomyCategory } from '../types/crypto';
+
+export const TAXONOMY_CATEGORIES: TaxonomyCategory[] = [
+  {
+    uuid: 'cry-uuid-001',
+    code: 'CRY-001',
+    title: { tr: 'Tarih ve Felsefe', en: 'History & Philosophy' },
+    summary: {
+      tr: 'Antik şifrelerden Shannon devrimine, Kerckhoffs ilkesinden matematiksel ve kurumsal güven tartışmalarına.',
+      en: 'From ancient ciphers to Shannon’s revolution, Kerckhoffs’s principle, and mathematical vs. institutional trust.',
+    },
+    level: 'L0',
+    route: 'timeline',
+    tags: ['history', 'kerckhoffs', 'trust'],
+    subtopics: [
+      { tr: 'Sezar ve El-Kindi Frekans Analizi', en: 'Caesar & Al-Kindi Frequency Analysis' },
+      { tr: 'Kerckhoffs İlkesi ve Şeffaflık', en: 'Kerckhoffs’s Principle & Transparency' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-002',
+    code: 'CRY-002',
+    title: { tr: 'Matematiksel Altyapı', en: 'Mathematical Foundations' },
+    summary: {
+      tr: 'Modüler aritmetik, asal sayılar, Genişletilmiş Öklid, Çin Kalan Teoremi, sonlu cisimler, eliptik eğriler ve kafesler.',
+      en: 'Modular arithmetic, primes, Extended Euclidean algorithm, CRT, finite fields, elliptic curves, and lattices.',
+    },
+    level: 'L2',
+    route: 'math',
+    tags: ['mod', 'ecc', 'lattices'],
+    subtopics: [
+      { tr: 'Modüler Ters ve EBOB', en: 'Modular Inverse & GCD' },
+      { tr: 'Sonlu Cisimler ve Eliptik Eğriler', en: 'Finite Fields & Elliptic Curves' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-003',
+    code: 'CRY-003',
+    title: { tr: 'Olasılık ve Bilgi Teorisi', en: 'Probability & Information Theory' },
+    summary: {
+      tr: 'Shannon entropisi, min-entropi, doğum günü çakışma olasılığı, Bayes ve Monte Carlo güvenlik analizleri.',
+      en: 'Shannon entropy, min-entropy, birthday collision probability, Bayes theorem, and Monte Carlo security analysis.',
+    },
+    level: 'L2',
+    route: 'math',
+    tags: ['entropy', 'birthday', 'probability'],
+    subtopics: [
+      { tr: 'Shannon & Min-Entropi', en: 'Shannon & Min-Entropy' },
+      { tr: 'Doğum Günü Paradoksu', en: 'Birthday Paradox' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-004',
+    code: 'CRY-004',
+    title: { tr: 'Klasik Şifreler', en: 'Classical Ciphers' },
+    summary: {
+      tr: 'Sezar, Vigenère ve transpozisyon yöntemleri; yalnız tarihsel eğitim ve frekans analizi için.',
+      en: 'Caesar, Vigenère, and transposition ciphers; strictly for historical education and frequency analysis.',
+    },
+    level: 'L0',
+    route: 'lab',
+    tags: ['caesar', 'vigenere', 'educational'],
+    subtopics: [
+      { tr: 'İkame ve Yer Değiştirme', en: 'Substitution & Transposition' },
+      { tr: 'Frekans Analizi Kriptanalizi', en: 'Frequency Analysis Cryptanalysis' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-005',
+    code: 'CRY-005',
+    title: { tr: 'Simetrik Kriptografi', en: 'Symmetric Cryptography' },
+    summary: {
+      tr: 'AES, ChaCha20, blok/akış ayrımı, çalışma kipleri (ECB riski vs GCM), AEAD ve nonce güvenliği.',
+      en: 'AES, ChaCha20, block/stream distinction, modes of operation (ECB risk vs GCM), AEAD, and nonce safety.',
+    },
+    level: 'L1',
+    route: 'algorithms',
+    tags: ['aes', 'chacha20', 'aead'],
+    subtopics: [
+      { tr: 'AES-GCM ve Poly1305', en: 'AES-GCM & Poly1305' },
+      { tr: 'ECB Desen Sızıntısı & Nonce Tekrarı', en: 'ECB Pattern Leakage & Nonce Reuse' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-006',
+    code: 'CRY-006',
+    title: { tr: 'Asimetrik Kriptografi', en: 'Public-Key Cryptography' },
+    summary: {
+      tr: 'RSA, Diffie-Hellman, ECDH, X25519; anahtar anlaşması, KEM ve şifreleme ayrımı.',
+      en: 'RSA, Diffie-Hellman, ECDH, X25519; key agreement, KEM, and encryption distinctions.',
+    },
+    level: 'L2',
+    route: 'algorithms',
+    tags: ['rsa', 'dh', 'x25519'],
+    subtopics: [
+      { tr: 'Diffie-Hellman Anahtar Anlaşması', en: 'Diffie-Hellman Key Agreement' },
+      { tr: 'X25519 ve HPKE', en: 'X25519 & HPKE' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-007',
+    code: 'CRY-007',
+    title: { tr: 'Hash, MAC ve KDF', en: 'Hash, MAC & KDF' },
+    summary: {
+      tr: 'SHA-2, SHA-3, BLAKE3, HMAC, HKDF, Argon2id; hash şifreleme değildir, parola türetme ayrımı.',
+      en: 'SHA-2, SHA-3, BLAKE3, HMAC, HKDF, Argon2id; hashing is not encryption, password KDF distinction.',
+    },
+    level: 'L1',
+    route: 'algorithms',
+    tags: ['sha256', 'hmac', 'argon2id'],
+    subtopics: [
+      { tr: 'Çığ Etkisi (Avalanche)', en: 'Avalanche Effect' },
+      { tr: 'Argon2id vs Genel Hash', en: 'Argon2id vs General Hash' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-008',
+    code: 'CRY-008',
+    title: { tr: 'Rastgelelik ve Entropi', en: 'Randomness & Entropy' },
+    summary: {
+      tr: 'TRNG, CSPRNG, DRBG (NIST SP 800-90), tahmin edilemezlik ve simülasyon seed ayrımı.',
+      en: 'TRNG, CSPRNG, DRBG (NIST SP 800-90), unpredictability, and simulation seed separation.',
+    },
+    level: 'L2',
+    route: 'hardware',
+    tags: ['trng', 'csprng', 'drbg'],
+    subtopics: [
+      { tr: 'Donanım Entropi Kaynakları', en: 'Hardware Entropy Sources' },
+      { tr: 'İstatistik Testi != Güvenlik Kanıtı', en: 'Statistical Test != Security Proof' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-009',
+    code: 'CRY-009',
+    title: { tr: 'Anahtar Yönetimi', en: 'Key Management' },
+    summary: {
+      tr: 'Anahtar üretimi, saklama, rotasyon, iptal, imha, KMS, HSM ve görev ayrımı politikaları.',
+      en: 'Key generation, storage, rotation, revocation, destruction, KMS, HSM, and separation of duties.',
+    },
+    level: 'L2',
+    route: 'lab',
+    tags: ['kms', 'hsm', 'rotation'],
+    subtopics: [
+      { tr: 'Anahtar Yaşam Döngüsü', en: 'Key Lifecycle' },
+      { tr: 'Envelope Encryption', en: 'Envelope Encryption' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-010',
+    code: 'CRY-010',
+    title: { tr: 'Dijital İmza ve PKI', en: 'Digital Signatures & PKI' },
+    summary: {
+      tr: 'Ed25519, ECDSA, RSA-PSS, X.509 sertifikaları, güven zinciri, CA doğrulaması ve iptal listeleri.',
+      en: 'Ed25519, ECDSA, RSA-PSS, X.509 certificates, trust chains, CA validation, and revocation.',
+    },
+    level: 'L1',
+    route: 'lab',
+    tags: ['ed25519', 'ecdsa', 'pki'],
+    subtopics: [
+      { tr: 'Bütünlük ve Kimlik Doğrulama', en: 'Integrity & Authentication' },
+      { tr: 'Sertifika Güven Zinciri', en: 'Certificate Trust Chain' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-011',
+    code: 'CRY-011',
+    title: { tr: 'Güvenli Protokoller', en: 'Cryptographic Protocols' },
+    summary: {
+      tr: 'TLS 1.3, SSH, WireGuard, QUIC, DNSSEC, OIDC imzaları ve İleri Gizlilik (Forward Secrecy).',
+      en: 'TLS 1.3, SSH, WireGuard, QUIC, DNSSEC, OIDC signatures, and Forward Secrecy.',
+    },
+    level: 'L2',
+    route: 'lab',
+    tags: ['tls13', 'wireguard', 'quic'],
+    subtopics: [
+      { tr: 'TLS 1.3 El Sıkışma Akışı', en: 'TLS 1.3 Handshake Flow' },
+      { tr: 'Deniz’in Sertifika Hikâyesi', en: 'Deniz’s Certificate Story' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-012',
+    code: 'CRY-012',
+    title: { tr: 'Kriptanaliz', en: 'Cryptanalysis' },
+    summary: {
+      tr: 'Frekans analizi, diferansiyel/lineer kriptanaliz, nonce tekrarı ve protokol zafiyetlerinin savunma odaklı analizi.',
+      en: 'Frequency analysis, differential/linear cryptanalysis, nonce reuse, and defensive protocol analysis.',
+    },
+    level: 'L3',
+    route: 'lab',
+    tags: ['cryptanalysis', 'defense'],
+    subtopics: [
+      { tr: 'Doğum Günü ve Çakışma Sınırları', en: 'Birthday & Collision Bounds' },
+      { tr: 'Hatalı Kullanım Analizi', en: 'Misuse Analysis' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-013',
+    code: 'CRY-013',
+    title: { tr: 'Donanım Etkileşimi', en: 'Hardware Interaction' },
+    summary: {
+      tr: 'AES-NI, ARM/RISC-V kripto uzantıları, SIMD, TPM, HSM, TEE, Secure Element ve yan kanal savunması.',
+      en: 'AES-NI, ARM/RISC-V crypto extensions, SIMD, TPM, HSM, TEE, Secure Element, and side-channel defense.',
+    },
+    level: 'L3',
+    route: 'hardware',
+    tags: ['aes-ni', 'tpm', 'side-channel'],
+    subtopics: [
+      { tr: 'Uygulamadan Silikona Katmanlar', en: 'App-to-Silicon Layers' },
+      { tr: 'Sabit Zamanlı (Constant-Time) Kod', en: 'Constant-Time Execution' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-014',
+    code: 'CRY-014',
+    title: { tr: 'Yazılım ve Güvenli Kod', en: 'Secure Implementation' },
+    summary: {
+      tr: 'C, C++, Rust, Python, Julia, MATLAB ve JS ile denetlenmiş kütüphane kullanımı ve bellek güvenliği.',
+      en: 'Audited library usage and memory safety across C, C++, Rust, Python, Julia, MATLAB, and JS.',
+    },
+    level: 'L2',
+    route: 'algorithms',
+    tags: ['rust', 'python', 'openssl'],
+    subtopics: [
+      { tr: 'Çok Dilli Kod Laboratuvarı', en: 'Multi-Language Code Lab' },
+      { tr: 'Resmî Test Vektörleri', en: 'Official Test Vectors' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-015',
+    code: 'CRY-015',
+    title: { tr: 'Güvenli Veri Yapıları', en: 'Authenticated Data Structures' },
+    summary: {
+      tr: 'Merkle ağaçları, Merkle Patricia Trie, Sparse Merkle Tree, append-only log ve içerik adresleme.',
+      en: 'Merkle trees, Merkle Patricia Trie, Sparse Merkle Tree, append-only logs, and content addressing.',
+    },
+    level: 'L2',
+    route: 'blockchain',
+    tags: ['merkle', 'mpt', 'integrity'],
+    subtopics: [
+      { tr: 'Merkle Üyelik İspatı', en: 'Merkle Inclusion Proofs' },
+      { tr: 'Veri Tabanı Alan Şifreleme', en: 'Database Field Encryption' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-016',
+    code: 'CRY-016',
+    title: { tr: 'Blockchain ve Dağıtık Güven', en: 'Blockchain & Distributed Trust' },
+    summary: {
+      tr: 'Hash zinciri, blok başlığı, UTXO/hesap modeli, PoW/PoS konsensüs, finality ve ZK ölçekleme.',
+      en: 'Hash chains, block headers, UTXO/account models, PoW/PoS consensus, finality, and ZK scaling.',
+    },
+    level: 'L1',
+    route: 'blockchain',
+    tags: ['blockchain', 'consensus', 'zk'],
+    subtopics: [
+      { tr: 'Blockchain != Şifreleme', en: 'Blockchain != Encryption' },
+      { tr: 'İnteraktif Merkle Deneyi', en: 'Interactive Merkle Experiment' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-017',
+    code: 'CRY-017',
+    title: { tr: 'Mahremiyet Teknolojileri', en: 'Privacy-Enhancing Crypto' },
+    summary: {
+      tr: 'Sıfır bilgi ispatları (ZKP), homomorfik şifreleme (FHE), MPC, kör imzalar ve eşik kriptografisi.',
+      en: 'Zero-Knowledge Proofs (ZKP), Homomorphic Encryption (FHE), MPC, blind signatures, and threshold crypto.',
+    },
+    level: 'L3',
+    route: 'algorithms',
+    tags: ['zkp', 'fhe', 'mpc'],
+    subtopics: [
+      { tr: 'Sıfır Bilgi İspatları', en: 'Zero-Knowledge Proofs' },
+      { tr: 'Çok Taraflı Hesaplama (MPC)', en: 'Multi-Party Computation (MPC)' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-018',
+    code: 'CRY-018',
+    title: { tr: 'Kuantum ve PQC', en: 'Quantum & Post-Quantum' },
+    summary: {
+      tr: 'Shor ve Grover etkileri, NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA) ve hibrit geçiş.',
+      en: 'Shor & Grover impact, NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), and hybrid migration.',
+    },
+    level: 'L3',
+    route: 'futures',
+    tags: ['pqc', 'ml-kem', 'ml-dsa'],
+    subtopics: [
+      { tr: 'Kafes ve Hash Tabanlı PQC', en: 'Lattice & Hash-Based PQC' },
+      { tr: 'Anahtar/İmza Boyut Karşılaştırması', en: 'Key & Signature Size Comparison' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-019',
+    code: 'CRY-019',
+    title: { tr: 'AI ve Ajan Güvenliği', en: 'AI & Agent Security' },
+    summary: {
+      tr: 'Model ağırlığı imzalama, SBOM, ajan kimliği, MCP güvenliği, TEE doğrulama ve kriptografik vs anlamsal güven.',
+      en: 'Model weight signing, SBOM, agent identity, MCP security, TEE attestation, and cryptographic vs semantic trust.',
+    },
+    level: 'L2',
+    route: 'ai',
+    tags: ['ai', 'agents', 'sbom'],
+    subtopics: [
+      { tr: 'İmzalı Model Manifesti Doğrulama', en: 'Signed Model Manifest Verification' },
+      { tr: 'Prompt Injection vs İmza Sınırı', en: 'Prompt Injection vs Signature Boundary' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-020',
+    code: 'CRY-020',
+    title: { tr: 'Standartlar ve Spesifikasyonlar', en: 'Standards & Specifications' },
+    summary: {
+      tr: 'NIST FIPS, NIST SP 800 serisi, IETF RFC’ler, ENISA ve CRYPTREC sürümlü standart kayıtları.',
+      en: 'Versioned standards registry covering NIST FIPS, NIST SP 800 series, IETF RFCs, ENISA, and CRYPTREC.',
+    },
+    level: 'L1',
+    route: 'standards',
+    tags: ['fips', 'rfc', 'nist'],
+    subtopics: [
+      { tr: 'FIPS 197, 180-4, 202, 203-205', en: 'FIPS 197, 180-4, 202, 203-205' },
+      { tr: 'RFC 8446, 8439, 8032, 9106', en: 'RFC 8446, 8439, 8032, 9106' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-021',
+    code: 'CRY-021',
+    title: { tr: 'Güncel Kripto Araştırmaları', en: 'Current Research' },
+    summary: {
+      tr: 'IACR ePrint, hakemli konferanslar (CRYPTO, EUROCRYPT, ASIACRYPT), ön baskı ve doğrulama metodolojisi.',
+      en: 'IACR ePrint, peer-reviewed venues (CRYPTO, EUROCRYPT, ASIACRYPT), preprint vs validated review.',
+    },
+    level: 'L4',
+    route: 'standards',
+    tags: ['iacr', 'research', 'papers'],
+    subtopics: [
+      { tr: 'Hakemli vs Ön Baskı Ayrımı', en: 'Peer-Reviewed vs Preprint' },
+      { tr: 'Kanıta Dayalı İnceleme Akışı', en: 'Evidence-Based Review Pipeline' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-022',
+    code: 'CRY-022',
+    title: { tr: 'Deney ve Ölçüm Laboratuvarı', en: 'Experiments & Measurement' },
+    summary: {
+      tr: 'S0–S4 sadakat seviyeleri, deterministik seed ile tekrar üretilebilir simülasyonlar ve negatif testler.',
+      en: 'S0–S4 fidelity levels, deterministic seeded simulations, official test vectors, and negative testing.',
+    },
+    level: 'L1',
+    route: 'lab',
+    tags: ['lab', 'simulation', 'vectors'],
+    subtopics: [
+      { tr: 'Web Crypto API Canlı Testleri', en: 'Live Web Crypto API Tests' },
+      { tr: 'JSON/CSV Deney Günlüğü', en: 'JSON/CSV Experiment Log' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-023',
+    code: 'CRY-023',
+    title: { tr: 'Hukuk, Etik ve Sorumlu Kullanım', en: 'Law, Ethics & Responsible Use' },
+    summary: {
+      tr: 'Yetkili test sınırları, açık kaynak şeffaflığı, veri mahremiyeti ve sorumlu güvenlik araştırması.',
+      en: 'Authorized testing boundaries, open-source transparency, data privacy, and responsible disclosure.',
+    },
+    level: 'L0',
+    route: 'futures',
+    tags: ['ethics', 'law', 'scope'],
+    subtopics: [
+      { tr: 'Eğitim Kapsamı ve Sınırlar', en: 'Educational Scope & Boundaries' },
+      { tr: 'Mahremiyet ve Hesap Verebilirlik', en: 'Privacy & Accountability' },
+    ],
+  },
+  {
+    uuid: 'cry-uuid-024',
+    code: 'CRY-024',
+    title: { tr: 'Gelecek Öngörüleri', en: 'Cryptology Futures' },
+    summary: {
+      tr: 'Crypto-agility, kuantum sonrası geçiş ufukları (1-3, 3-7, 7+ yıl), fotonik RNG ve mahremiyet koruyan AI.',
+      en: 'Crypto-agility, post-quantum migration horizons (1-3, 3-7, 7+ yrs), photonic RNG, and private AI.',
+    },
+    level: 'L2',
+    route: 'futures',
+    tags: ['futures', 'crypto-agility', 'quantum'],
+    subtopics: [
+      { tr: 'Zaman Ufku Senaryoları', en: 'Horizon Scenarios' },
+      { tr: 'Belirsizlik ve Güven Düzeyleri', en: 'Uncertainty & Confidence Levels' },
+    ],
+  },
+];

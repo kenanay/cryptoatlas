@@ -6,6 +6,8 @@ import {
   X,
   Globe,
   Search,
+  Sun,
+  Moon,
   AlertTriangle,
   BookOpen,
   GraduationCap,
@@ -80,8 +82,13 @@ const NAV_ITEMS = [
 export function Layout({ lang, children }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light-theme', lightMode);
+  }, [lightMode]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -141,6 +148,16 @@ export function Layout({ lang, children }: LayoutProps) {
               <kbd className="hidden rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 md:inline">
                 ⌘K
               </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLightMode((v) => !v)}
+              className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 transition hover:border-amber-400 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              aria-label={lang === 'tr' ? 'Koyu / Aydınlık tema değiştir' : 'Toggle Dark / Light theme'}
+              title={lang === 'tr' ? 'Koyu / Sınıf Aydınlık Tema' : 'Dark / Classroom Light Theme'}
+            >
+              {lightMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
 
             <button

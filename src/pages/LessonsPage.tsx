@@ -1,15 +1,56 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Lightbulb, CheckCircle2, XCircle, ArrowRight } from 'lucide-react';
+import { GraduationCap, Lightbulb, CheckCircle2, XCircle, ArrowRight, Download, Printer } from 'lucide-react';
 import type { Lang, LevelCode } from '../types/crypto';
 import { BILINGUAL_LESSONS } from '../data/lessons';
+
+const STORAGE_KEY = 'cryptoatlas:completedLessons:v1';
 
 export function LessonsPage({ lang }: { lang: Lang }) {
   const [levelFilter, setLevelFilter] = useState<LevelCode | 'ALL'>('ALL');
   const [selectedId, setSelectedId] = useState(BILINGUAL_LESSONS[0].id);
   const [revealedHints, setRevealedHints] = useState<Record<string, number>>({});
   const [chosenAnswers, setChosenAnswers] = useState<Record<string, number>>({});
-  const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  const [completedIds, setCompletedIds] = useState<Set<string>>(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) return new Set(JSON.parse(raw) as string[]);
+    } catch {
+      // ignore storage errors
+    }
+    return new Set();
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedIds)));
+    } catch {
+      // ignore storage errors
+    }
+  }, [completedIds]);
+
+  const exportProgressJson = () => {
+    const payload = {
+      platform: 'CryptoAtlas',
+      developer: 'Kenan AY',
+      exportedAt: new Date().toISOString(),
+      completedCount: completedIds.size,
+      totalLessons: BILINGUAL_LESSONS.length,
+      completedLessons: BILINGUAL_LESSONS.filter((l) => completedIds.has(l.id)).map((l) => ({
+        id: l.id,
+        cryCode: l.cryCode,
+        level: l.level,
+        title: l.title[lang],
+      })),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cryptoatlas-learning-progress.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const filtered =
     levelFilter === 'ALL'
@@ -46,12 +87,32 @@ export function LessonsPage({ lang }: { lang: Lang }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 text-right">
-          <div className="font-mono text-xs text-emerald-300">
-            {lang === 'tr' ? 'Tamamlanan Ders' : 'Completed Lessons'}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-2.5 text-right">
+            <div className="font-mono text-xs text-emerald-300">
+              {lang === 'tr' ? 'Tamamlanan Ders' : 'Completed Lessons'}
+            </div>
+            <div className="font-mono text-xl font-extrabold text-white">
+              {completedIds.size} / {BILINGUAL_LESSONS.length}
+            </div>
           </div>
-          <div className="font-mono text-xl font-extrabold text-white">
-            {completedIds.size} / {BILINGUAL_LESSONS.length}
+          <div className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={exportProgressJson}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400"
+            >
+              <Download className="h-3.5 w-3.5 text-emerald-400" />
+              <span>{lang === 'tr' ? 'Rapor (JSON)' : 'Report (JSON)'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-cyan-400"
+            >
+              <Printer className="h-3.5 w-3.5 text-cyan-400" />
+              <span>{lang === 'tr' ? 'Yazdır / PDF' : 'Print / PDF'}</span>
+            </button>
           </div>
         </div>
       </div>

@@ -1,0 +1,16 @@
+{
+  "name": "CryptoAtlas — Kriptoloji Eğitim & Simülasyon Laboratuvarı",
+  "short_name": "CryptoAtlas",
+  "description": "Bilingual (TR/EN) Cryptology Research, Education & Simulation Laboratory by Kenan AY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

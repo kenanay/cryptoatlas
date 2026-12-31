@@ -261,4 +261,24 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     relatedTerms: ['pqc', 'crypto-agility', 'kem'],
     mathNote: { tr: 'Module-LWE: b = A·s + e (mod q)', en: 'Module-LWE: b = A·s + e (mod q)' },
   },
+  {
+    id: 'ascon-hqc-2025-2026',
+    year: '2025–2026',
+    era: 'pqc',
+    title: { tr: 'Ascon (SP 800-232), HQC Yedek KEM & NIST IR 8547 (2030/2035)', en: 'Ascon (SP 800-232), HQC Backup KEM & NIST IR 8547 (2030/2035)' },
+    researchers: 'NIST, Graz Univ. of Technology (Ascon), HQC Ekibi',
+    primarySource: 'NIST SP 800-232 (Ağustos 2025) & NIST IR 8547 (Ekim 2026)',
+    previousMethod: { tr: 'IoT’de ağır AES uyarlamaları ve belirsiz PQC geçiş takvimi', en: 'Heavy AES on tiny IoT chips & unscheduled PQC migration' },
+    reasonForChange: {
+      tr: 'Kısıtlı IoT donanımları için hafif AEAD/Hash standardı, kafes dışı kod tabanlı yedek KEM (HQC) ve RSA/ECC için 2030/2035 kesin geçiş takvimi.',
+      en: 'Standardizing lightweight AEAD/Hash for IoT, adding code-based HQC for mathematical diversity, and setting 2030/2035 RSA/ECC phase-out milestones.',
+    },
+    securityStatus: 'standardized-pqc',
+    context: {
+      tr: 'NIST IR 8547, klasik RSA ve ECC algoritmalarını 2030 sonrası kullanımdan kaldırılacak (deprecated), 2035 sonrası ise yeni sistemlerde yasak (disallowed) olarak tanımlar.',
+      en: 'NIST IR 8547 deprecates quantum-vulnerable RSA/ECC after 2030 and disallows them for new protection after 2035.',
+    },
+    relatedTerms: ['ascon', 'hqc', 'pqc', 'crypto-agility'],
+    mathNote: { tr: 'Ascon 320-bit Sponge Permutation | HQC Quasi-Cyclic Codes', en: 'Ascon 320-bit Sponge Permutation | HQC Quasi-Cyclic Codes' },
+  },
 ];

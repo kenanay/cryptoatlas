@@ -759,4 +759,97 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       en: 'Strictly separate deterministic simulation seeds from cryptographic key generation randomness.',
     },
   },
+  {
+    id: 'ascon',
+    term: { tr: 'Ascon (Hafif Kriptografi — SP 800-232)', en: 'Ascon (Lightweight Crypto — SP 800-232)' },
+    category: 'CRY-005',
+    shortDef: {
+      tr: 'IoT sensörleri, RFID ve düşük güçlü mikrodenetleyiciler için NIST tarafından 2025’te standartlaştırılan sünger tabanlı hafif AEAD ve hash ailesi.',
+      en: 'Sponge-based lightweight AEAD and hash family finalized by NIST in 2025 for IoT sensors, RFID, and constrained microcontrollers.',
+    },
+    detailedDef: {
+      tr: 'Ascon-AEAD128, Ascon-Hash256 ve Ascon-XOF128 bileşenlerini içerir; küçük silikon alanı ve fiziksel yan kanal korumasına uygun yapısıyla AES’in ağır kaldığı gömülü cihazlarda kullanılır.',
+      en: 'Includes Ascon-AEAD128, Ascon-Hash256, and Ascon-XOF128, offering tiny silicon footprint and efficient side-channel masking for embedded devices.',
+    },
+    example: {
+      tr: 'Tıbbi implantlar, akıllı sayaçlar ve endüstriyel IoT düğümlerinde kimlik doğrulamalı şifreleme.',
+      en: 'Authenticated encryption in medical implants, smart meters, and industrial IoT nodes.',
+    },
+    standardRef: 'NIST SP 800-232 (Aug 2025)',
+    prerequisites: ['aead'],
+    tip: {
+      tr: 'Sınırlı RAM/enerjili gömülü cihazlarda özel zayıf şifre yazmak yerine standart Ascon-AEAD128 kullanın.',
+      en: 'Use NIST SP 800-232 Ascon-AEAD128 on constrained IoT hardware instead of custom ad-hoc ciphers.',
+    },
+  },
+  {
+    id: 'hqc',
+    term: { tr: 'HQC (Kod Tabanlı Yedek PQC KEM)', en: 'HQC (Code-Based Backup PQC KEM)' },
+    category: 'CRY-018',
+    shortDef: {
+      tr: 'Kafes tabanlı ML-KEM’e matematiksel çeşitlilik sağlamak üzere NIST tarafından seçilen kod tabanlı kuantum sonrası anahtar kapsülleme mekanizması.',
+      en: 'Code-based post-quantum KEM selected by NIST as an official backup to lattice-based ML-KEM for mathematical diversity.',
+    },
+    detailedDef: {
+      tr: 'Hamming Quasi-Cyclic (HQC), kafes (Module-LWE) yerine hata düzeltme kodlarının sendrom çözme zorluğuna dayanır. NIST IR 8547 (2026) geçiş yol haritasında yer alır.',
+      en: 'Hamming Quasi-Cyclic (HQC) relies on quasi-cyclic syndrome decoding rather than lattices, hedging against future lattice breakthroughs in NIST IR 8547.',
+    },
+    example: {
+      tr: 'Crypto-agility planlamasında ML-KEM’e alternatif ikinci PQC anahtar değişim yedeği.',
+      en: 'Secondary PQC key-establishment hedge alongside ML-KEM in crypto-agility plans.',
+    },
+    standardRef: 'NIST IR 8547 (2026) / HQC',
+    prerequisites: ['pqc', 'kem'],
+    tip: {
+      tr: 'Farklı matematiksel varsayımlara sahip algoritmalar bulundurmak (kafes + kod + hash) uzun vadeli riskleri azaltır.',
+      en: 'Diversifying mathematical hardness assumptions (lattices + codes + hashes) reduces systemic cryptographic risk.',
+    },
+  },
+  {
+    id: 'mls',
+    term: { tr: 'MLS (Messaging Layer Security — RFC 9420)', en: 'MLS (Messaging Layer Security — RFC 9420)' },
+    category: 'CRY-011',
+    shortDef: {
+      tr: 'Binlerce katılımcılı uçtan uca şifreli sohbet gruplarında TreeKEM ile O(log N) anahtar yönetimi sağlayan IETF standardı.',
+      en: 'IETF standard enabling scalable O(log N) end-to-end encrypted group messaging via TreeKEM.',
+    },
+    detailedDef: {
+      tr: 'Hem İleri Gizlilik (Forward Secrecy) hem de Ele Geçirme Sonrası Güvenlik (Post-Compromise Security) sunar; HPKE ve AEAD üzerine kuruludur.',
+      en: 'Guarantees both Forward Secrecy and Post-Compromise Security for large asynchronous groups atop HPKE and AEAD.',
+    },
+    formula: 'Grup anahtar güncelleme maliyeti: O(log₂ N)',
+    example: {
+      tr: 'Kurumsal ve federasyonlu güvenli mesajlaşma uygulamalarında büyük grup sohbetleri.',
+      en: 'Large-scale enterprise and federated E2EE group messaging platforms.',
+    },
+    standardRef: 'IETF RFC 9420',
+    prerequisites: ['forward-secrecy', 'kem'],
+    tip: {
+      tr: 'İkili (1-1) Double Ratchet protokolünü büyük gruplara kopyalamak O(N) maliyetlidir; MLS bunu O(log N)’e indirir.',
+      en: 'Pairwise ratcheting scales at O(N) in large groups; MLS reduces key updates to O(log N).',
+    },
+  },
+  {
+    id: 'passkeys',
+    term: { tr: 'Passkeys / WebAuthn (FIDO2)', en: 'Passkeys / WebAuthn (FIDO2)' },
+    category: 'CRY-010',
+    shortDef: {
+      tr: 'Parola yerine donanım destekli açık anahtar imzası ve alan adı (origin) bağlaması kullanan oltalama dirençli kimlik doğrulama.',
+      en: 'Phishing-resistant authentication using hardware-backed public-key signatures bound cryptographically to the site origin.',
+    },
+    detailedDef: {
+      tr: 'Özel anahtar cihazın Secure Enclave / TPM / güvenlik anahtarından çıkmaz. Sahte oltalama (phishing) sitesi farklı alan adına sahip olduğundan tarayıcı imzayı otomatik reddeder.',
+      en: 'Private keys stay inside TPM/Secure Enclave/hardware keys. Because signatures bind to the exact origin domain, phishing sites cannot replay credentials.',
+    },
+    example: {
+      tr: 'FaceID, parmak izi veya YubiKey ile parolasız ve oltalama dirençli oturum açma.',
+      en: 'Passwordless, phishing-resistant sign-in via TouchID, FaceID, or FIDO2 security keys.',
+    },
+    standardRef: 'W3C WebAuthn / FIDO2',
+    prerequisites: ['digital-signature', 'pki'],
+    tip: {
+      tr: 'SMS OTP oltalama saldırılarına açıktır; kritik hesaplarda mutlaka FIDO2/Passkey tercih edin.',
+      en: 'SMS OTP can be phished; prefer FIDO2/Passkeys for high-value accounts.',
+    },
+  },
 ];
